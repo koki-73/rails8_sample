@@ -1,0 +1,39 @@
+<main class="mx-auto flex min-h-screen max-w-5xl flex-col justify-center gap-8 px-6 py-16">
+  <div class="flex flex-wrap items-center gap-3">
+    <%= render Shadcn::BadgeComponent.new(variant: :outline) { "Rails 8.1.3" } %>
+    <%= render Shadcn::BadgeComponent.new(variant: :secondary) { "Ruby 4.0.5" } %>
+    <%= render Shadcn::BadgeComponent.new { "pnpm + esbuild" } %>
+  </div>
+
+  <%= render Shadcn::CardComponent.new(class: "overflow-hidden") do |card| %>
+    <% card.with_header(class: "space-y-3 p-8 pb-0") do %>
+      <% card.with_title(class: "text-4xl font-semibold tracking-tight") { "Rails 8 Sample App" } %>
+      <% card.with_description(class: "max-w-2xl text-base") do %>
+        PostgreSQL、Hotwire、Tailwind CSS、shadcn-rails、Minitest をまとめた最小サンプルです。
+      <% end %>
+    <% end %>
+
+    <% card.with_content(class: "space-y-6 p-8") do %>
+      <div class="grid gap-4 md:grid-cols-3">
+        <section class="rounded-lg border p-4">
+          <h2 class="font-medium">Backend</h2>
+          <p class="mt-2 text-sm text-muted-foreground">Rails 8.1.3 / PostgreSQL / Minitest</p>
+        </section>
+        <section class="rounded-lg border p-4">
+          <h2 class="font-medium">Frontend</h2>
+          <p class="mt-2 text-sm text-muted-foreground">Hotwire / Stimulus / esbuild / Tailwind CSS</p>
+        </section>
+        <section class="rounded-lg border p-4">
+          <h2 class="font-medium">UI</h2>
+          <p class="mt-2 text-sm text-muted-foreground">shadcn-rails components with pnpm-managed assets</p>
+        </section>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <%= render Shadcn::ButtonComponent.new { "Primary Action" } %>
+        <%= render Shadcn::ButtonComponent.new(variant: :secondary) { "Secondary Action" } %>
+        <%= render Shadcn::ButtonComponent.new(variant: :outline, href: "https://rubyonrails.org") { "Rails" } %>
+      </div>
+    <% end %>
+  <% end %>
+</main>
